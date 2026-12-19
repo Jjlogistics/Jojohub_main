@@ -8,6 +8,7 @@ const port = Number.isInteger(configuredPort) && configuredPort > 0 && configure
     ? configuredPort
     : 587;
 const secure = process.env.EMAIL_SECURE === "true" || port === 465;
+const family = process.env.EMAIL_FAMILY === "6" ? 6 : 4;
 
 export function isEmailConfigured() {
     return Boolean(
@@ -25,6 +26,10 @@ export const verificationEmailTransport = nodemailer.createTransport({
     port,
     secure,
     requireTLS: !secure,
+    family,
+    connectionTimeout: 20_000,
+    greetingTimeout: 20_000,
+    socketTimeout: 30_000,
     auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS
